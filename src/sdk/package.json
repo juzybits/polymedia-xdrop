@@ -24,8 +24,8 @@
         "typecheck": "tsc -p tsconfig.esm.json"
     },
     "dependencies": {
-        "@mysten/sui": "^1.37.1",
-        "@polymedia/suitcase-core": "^0.0.62"
+        "@mysten/sui": "^1.37.4",
+        "@polymedia/suitcase-core": "^0.0.64"
     },
     "type": "module",
     "sideEffects": false,
