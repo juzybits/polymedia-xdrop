@@ -22,7 +22,7 @@ import { PageNew } from "../pages/PageNew";
 import { PageNotFound } from "../pages/PageNotFound";
 import { PageSettings } from "../pages/PageSettings";
 import { PageUser } from "../pages/PageUser";
-import "../styles/App.less";
+import "../styles/App.css";
 
 // ==== router ====
 
