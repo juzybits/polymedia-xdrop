@@ -164,7 +164,7 @@ export class XDropClient extends SuiClientBase
         return this.fetchAndParseObjs<XDrop>({
             ids: xdropIds,
             fetchFn: (ids) => this.suiClient.multiGetObjects({
-                ids, options: { showContent: true }
+                ids, options: { showContent: true, showType: true }
             }),
             parseFn: objResToXDrop,
         });

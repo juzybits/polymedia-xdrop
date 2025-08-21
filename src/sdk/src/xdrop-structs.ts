@@ -1,7 +1,7 @@
 import { bcs } from "@mysten/sui/bcs";
 import { SuiObjectResponse } from "@mysten/sui/client";
 
-import { objResToFields, objResToType } from "@polymedia/suitcase-core";
+import { objResToFields } from "@polymedia/suitcase-core";
 
 import { LinkNetwork, suiLinkNetworkTypeToName } from "./suilink.js";
 
@@ -85,7 +85,7 @@ export function objResToXDrop(
     let objType: string;
     try {
         fields = objResToFields(resp);
-        objType = objResToType(resp);
+        objType = resp.data!.type!;
     } catch (_err) {
         return null;
     }
