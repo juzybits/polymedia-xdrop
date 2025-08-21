@@ -33,5 +33,9 @@
     "engines": {
         "node": ">=18"
     },
-    "packageManager": "pnpm@10.12.1"
+    "packageManager": "pnpm@10.12.1",
+    "dependencies": {
+        "@polymedia/suitcase-core": "link:../suitcase/src/core",
+        "@polymedia/suitcase-react": "link:../suitcase/src/react"
+    }
 }
