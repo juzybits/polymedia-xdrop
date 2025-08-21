@@ -122,7 +122,7 @@ const App = (args: {
     }, [suiClient, walletSignTx]);
 
     const coinMetaFetcher = useMemo(() => {
-        return new CoinMetaFetcher({ client: suiClient });
+        return new CoinMetaFetcher({ suiClient });
     }, [suiClient]);
 
     const appContext: AppContextType = {
