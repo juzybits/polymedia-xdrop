@@ -11,7 +11,6 @@ export const BtnConnect = ({ msg }: {
     const { isWorking, openConnectModal } = useAppContext();
     return <BtnConnectPoly
         btnMsg={msg}
-        isWorking={isWorking}
         openConnectModal={openConnectModal}
     />;
 };
@@ -23,7 +22,6 @@ export const ConnectToGetStarted = ({ msg }: {
     const { isWorking, openConnectModal } = useAppContext();
     return <ConnectToGetStartedPoly
         connectMsg={msg}
-        isWorking={isWorking}
         openConnectModal={openConnectModal}
     />;
 };
@@ -33,7 +31,7 @@ export const ConnectOr = ({ children }: {
 }) =>
 {
     const { isWorking, openConnectModal } = useAppContext();
-    return <ConnectOrPoly isWorking={isWorking} openConnectModal={openConnectModal}>
+    return <ConnectOrPoly openConnectModal={openConnectModal}>
         {children}
     </ConnectOrPoly>;
 };

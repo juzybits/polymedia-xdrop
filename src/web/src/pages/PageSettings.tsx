@@ -1,6 +1,6 @@
 import { useCurrentAccount, useDisconnectWallet } from "@mysten/dapp-kit";
 
-import { BtnSubmit, ExplorerRadioSelector, LinkExternal, LinkToExplorer, NetworkRadioSelector, RpcRadioSelector, Card } from "@polymedia/suitcase-react";
+import { Btn, ExplorerRadioSelector, LinkExternal, LinkToExplorer, NetworkRadioSelector, RpcRadioSelector, Card } from "@polymedia/suitcase-react";
 
 import { supportedNetworks, RPC_ENDPOINTS } from "../app/config";
 import { useAppContext } from "../app/context";
@@ -18,13 +18,11 @@ export const PageSettings = () =>
     {header}
     <div id="page-settings" className="page-regular">
 
-        <div className="page-content">
             <div className="page-title">SETTINGS</div>
             <SectionConnection />
             <SectionNetwork />
             <SectionExplorer />
             <SectionRpc />
-        </div>
 
     </div>
     </>;
@@ -49,9 +47,9 @@ const SectionConnection = () =>
             ? <ConnectToGetStarted />
             : <>
                 <div>Connected: <LinkToExplorer addr={currAcct.address} kind="address" explorer={explorer} network={network} /></div>
-                <BtnSubmit onClick={() => Promise.resolve(disconnect())}>
+                <Btn onClick={() => Promise.resolve(disconnect())}>
                     DISCONNECT
-                </BtnSubmit>
+                </Btn>
             </>
         }
     </Card>);

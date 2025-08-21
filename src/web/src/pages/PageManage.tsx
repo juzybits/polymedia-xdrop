@@ -6,7 +6,7 @@ import { toast } from "react-hot-toast";
 import { useParams } from "react-router-dom";
 
 import { formatBalance, removeAddressLeadingZeros, shortenAddress, stringToBalance, TransferModule } from "@polymedia/suitcase-core";
-import { BtnLinkInternal, BtnSubmit, isLocalhost, useTextArea, Card } from "@polymedia/suitcase-react";
+import { BtnLinkInternal, Btn, isLocalhost, useTextArea, Card } from "@polymedia/suitcase-react";
 import { calculateFee, FEE, LinkNetwork, MAX_OBJECTS_PER_TX, validateAndNormalizeNetworkAddr, XDrop, XDropModule } from "@polymedia/xdrop-sdk";
 
 import { PageNotFound } from "./PageNotFound";
@@ -67,7 +67,6 @@ export const PageManage = () =>
     return <>
         {header}
         <div id="page-manage" className="page-regular">
-            <div className="page-content">
                 <div className="page-title">
                     Manage xDrop
                 </div>
@@ -191,7 +190,6 @@ export const PageManage = () =>
                 }}
                 </XDropLoader>
 
-            </div>
         </div>
     </>;
 };
@@ -216,17 +214,17 @@ const CardAdminAction = ({
             <div className="card-title">
                 <p>{title}</p>
             </div>
-            <div className="card-desc">
+            <div className="card-section">
                 <p>{info}</p>
             </div>
-            <div className="card-desc">
-                <BtnSubmit
+            <div className="card-section">
+                <Btn
                     disabled={isWorking}
                     onClick={submit}
                     className={btnClass}
                 >
                     {btnTxt}
-                </BtnSubmit>
+                </Btn>
             </div>
         </Card>
     );
@@ -452,7 +450,7 @@ const CardAddClaims = ({
             <p>Add {xdrop.claims.length > 0 ? "more " : ""}claims</p>
         </div>
 
-        <div className="card-desc">
+        <div className="card-section">
             <p>
                 {xdrop.claims.length === 0
                     ? <>Configure who can claim {symbol}. </>
@@ -461,20 +459,20 @@ const CardAddClaims = ({
             </p>
         </div>
 
-        <div className="card-desc">
+        <div className="card-section">
             <p>
                 Enter 1 claim per line as comma or tab separated values. You can copy-paste from a spreadsheet.
             </p>
         </div>
 
-        <div className="card-desc">
+        <div className="card-section">
             {textArea.input}
         </div>
 
         {textArea.val && <>
-            <div className="card-desc">
+            <div className="card-section">
                 <div className="card-title">Summary</div>
-                <div className="card-desc">
+                <div className="card-section">
                     👥 {textArea.val.claims.length} address{textArea.val.claims.length === 1 ? "" : "es"}
                     <br />💰 {formatBalance(textArea.val.coinTotal, decimals, "compact")} claimable {symbol}
                     <br />{ FEE.bps > 0n
@@ -486,11 +484,11 @@ const CardAddClaims = ({
                 <div className="card-title">
                     ⚠️ Needs {requiredTxs} transactions
                 </div>
-                <div className="card-desc">
+                <div className="card-section">
                     <p>If you don't want to manually approve each tx, you can enter your private key below.</p>
                     <p>Your PK will never leave your browser and is secured by Trust Me Bro™ technology.</p>
                 </div>
-                <div className="card-desc">
+                <div className="card-section">
                     <form onSubmit={e => e.preventDefault()}>
                         {privateKey.input}
                     </form>
@@ -498,12 +496,12 @@ const CardAddClaims = ({
             </>}
         </>}
 
-        <BtnSubmit disabled={disableSubmit} onClick={onSubmit}>ADD CLAIMS</BtnSubmit>
+        <Btn disabled={disableSubmit} onClick={onSubmit}>ADD CLAIMS</Btn>
 
         {isWorking && progressUpdates.length > 0 &&
-        <div className="card-desc">
+        <div className="card-section">
             <div className="card-title">Progress:</div>
-            <div className="card-desc">
+            <div className="card-section">
                 {progressUpdates.map((msg, idx) =>
                     <React.Fragment key={idx}>{msg}<br /></React.Fragment>)}
             </div>
@@ -518,7 +516,7 @@ const CardNotAdmin = ({
 }) => {
     return <Card>
         <div className="card-title">Not admin</div>
-        <div className="card-desc">You are not the admin of this xDrop.
+        <div className="card-section">You are not the admin of this xDrop.
             Log in as {shortenAddress(xdrop.admin)} to manage this xDrop.</div>
     </Card>;
 };

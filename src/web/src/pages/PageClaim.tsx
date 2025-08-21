@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 import { useParams } from "react-router-dom";
 
 import { shortenAddress } from "@polymedia/suitcase-core";
-import { BtnLinkExternal, BtnSubmit, LinkExternal, useFetch, UseFetchResult, Card, CardMsg, CardSpinner } from "@polymedia/suitcase-react";
+import { BtnLinkExternal, Btn, LinkExternal, useFetch, UseFetchResult, Card, CardMsg, CardSpinner } from "@polymedia/suitcase-react";
 import { LinkWithStatus, SuiLink, XDrop } from "@polymedia/xdrop-sdk";
 
 import { PageNotFound } from "./PageNotFound";
@@ -97,7 +97,6 @@ export const PageClaim = () =>
         </div>}
 
         <div id="page-claim" className="page-regular">
-            <div className="page-content">
 
                 <XDropLoader fetch={fetchXDrop} requireWallet={false}>
                 {(xdrop, coinMeta) => (
@@ -114,7 +113,6 @@ export const PageClaim = () =>
                 )}
                 </XDropLoader>
 
-            </div>
         </div>
     </>;
 };
@@ -129,7 +127,7 @@ const CardEnded = ({
         <div className="card-title center-element">
             {coinMeta.symbol} xDrop ended
         </div>
-        <div className="card-desc">
+        <div className="card-section">
             <p className="text-orange">Claims are no longer possible.</p>
         </div>
     </Card>
@@ -151,11 +149,11 @@ const CardWallet = ({
         </div>
 
         {hasWallet ?
-            <div className="card-desc">
+            <div className="card-section">
                 <p>✅ Your Sui wallet is installed.</p>
             </div>
         : <>
-            <div className="card-desc">
+            <div className="card-section">
                 <p>You need a wallet to claim your {coinMeta.symbol} on Sui. We recommend the official Sui wallet.</p>
             </div>
             <BtnLinkExternal href="https://suiwallet.com/" disabled={isWorking}>
@@ -186,12 +184,12 @@ const CardLink = ({
     // === html ===
 
     const msg1 = (
-        <div className="card-desc">
+        <div className="card-section">
             <p>Prove ownership of your {xdrop.network_name} address by linking it to your Sui wallet.</p>
         </div>
     );
     const msg2 = (
-        <div className="card-desc">
+        <div className="card-section">
             <p>You can link multiple {xdrop.network_name} addresses to the same Sui wallet.</p>
         </div>
     );
@@ -201,7 +199,7 @@ const CardLink = ({
         </BtnLinkExternal>
     );
     const LinksStatus = ({ msg }: { msg: React.ReactNode }) => (
-        <div className="card-desc">
+        <div className="card-section">
             <p>
                 {msg} (<a onClick={() => fetchLinks.refetch()} style={{ cursor: "pointer" }}>
                     reload
@@ -277,7 +275,7 @@ const CardClaim = ({
                 <ConnectToGetStarted msg="Connect your Sui wallet to claim." />
             ) : (
                 <>
-                    <div className="card-desc">
+                    <div className="card-section">
                         <p>You are connected as {shortenAddress(currAcct.address)} (<a onClick={() => disconnect()}>disconnect</a>).</p>
                     </div>
                     <WidgetClaim
@@ -358,7 +356,7 @@ const WidgetClaim = ({
     );
 
     return <>
-        <div className="card-desc">
+        <div className="card-section">
             <div className="card-list slim-list">
                 {(() => {
                     if (allLinks.length === 0) {
@@ -383,16 +381,16 @@ const WidgetClaim = ({
 
         {eligibleLinks.length > 0 && <>
             {!xdrop.is_open
-            ? <div className="card-desc">
+            ? <div className="card-section">
                 <p className="text-orange">Claims are not open yet</p>
             </div>
             : claimableLinks.length === 0
-            ? <div className="card-desc">
+            ? <div className="card-section">
                 <p className="text-green">✅ Claimed</p>
             </div>
-            : <BtnSubmit disabled={disableSubmit} onClick={onSubmit}>
+            : <Btn disabled={disableSubmit} onClick={onSubmit}>
                 CLAIM {totalClaimable}
-            </BtnSubmit>}
+            </Btn>}
         </>}
 
     </>;

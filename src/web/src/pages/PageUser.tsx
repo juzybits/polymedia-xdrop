@@ -18,13 +18,11 @@ export const PageUser = () =>
     return <>
         {header}
         <div id="page-user" className="page-regular">
-            <div className="page-content">
                 <div className="page-title">Your XDrops</div>
                 {!currAcct
                     ? <Card><ConnectToGetStarted msg="Connect your Sui wallet to see your xDrops." /></Card>
                     : <ListCreatedXDrops currAddr={currAcct.address} />
                 }
-            </div>
         </div>
     </>;
 };

@@ -13,10 +13,8 @@ export const PageLatest = () =>
     return <>
         {header}
         <div id="page-latest" className="page-regular">
-            <div className="page-content">
                 <div className="page-title">Latest xDrops</div>
                 <ListLatestXDrops />
-            </div>
         </div>
     </>;
 };

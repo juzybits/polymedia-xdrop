@@ -15,11 +15,9 @@ export const PageHome = () =>
             actions={<Link to="/new" className="btn">GET STARTED</Link>}
         />
         <div id="page-home" className="page-regular">
-            <div className="page-content">
                 <SectionHowItWorks />
                 {/* <SectionFeatured /> */}
                 {/* <SectionCreateYours /> */}
-            </div>
         </div>
     </>;
 };
@@ -29,7 +27,7 @@ const SectionHowItWorks = () =>
     return <>
         <div className="page-title">What is this?</div>
         <Card>
-            <div className="card-desc">
+            <div className="card-section">
                 <p>xDrop is a cross-chain airdrop system built on Sui and powered by <LinkExternal href="https://www.suilink.io">SuiLink</LinkExternal>.</p>
                 <p>It lets you distribute Sui coins to users on Solana, Ethereum, and other EVM chains.</p>
             </div>
@@ -39,7 +37,7 @@ const SectionHowItWorks = () =>
             <div className="card-title">
                 For senders
             </div>
-            <div className="card-desc">
+            <div className="card-section">
                 <p>To create an xDrop, you specify eligible addresses and amounts, then  fund the xDrop with the coins you want to distribute.</p>
                 <p>The criteria is up to you: it could be Ethereum NFT holders, Solana DEX traders, or any other group you want to target.</p>
             </div>
@@ -48,7 +46,7 @@ const SectionHowItWorks = () =>
             <div className="card-title">
                 For recipients
             </div>
-            <div className="card-desc">
+            <div className="card-section">
                 <p>To claim an xDrop, verify your Solana or Ethereum address on SuiLink.</p>
                 <p>Then, if your address is eligible, you can claim your coins on Sui.</p>
             </div>
@@ -87,7 +85,7 @@ const SectionHowItWorks = () =>
 //         <div className="page-section">
 //             <div className="page-title">Create xDrop</div>
 //             <Card>
-//                 <div className="card-desc">
+//                 <div className="card-section">
 //                     <p>
 //                         Create your own xDrop to distribute coins to your community. Contact @juzybits on X or Telegram.
 //                     </p>

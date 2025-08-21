@@ -3,7 +3,7 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
 import { REGEX_TYPE_BASIC, shortenAddress } from "@polymedia/suitcase-core";
-import { BtnSubmit, IconGears, IconInfo, isLocalhost, useDropdown, useInputString, Card } from "@polymedia/suitcase-react";
+import { Btn, IconGears, IconInfo, isLocalhost, useDropdown, useInputString, Card } from "@polymedia/suitcase-react";
 import { LINK_NETWORKS, LinkNetwork } from "@polymedia/xdrop-sdk";
 
 import { useAppContext } from "../app/context";
@@ -80,8 +80,6 @@ export const PageNew = () =>
     {header}
     <div id="page-new" className="page-regular">
 
-        <div className="page-content">
-
             <div className="page-title">
                 New xDrop
             </div>
@@ -94,21 +92,20 @@ export const PageNew = () =>
                     </div>
 
                     <ConnectOr>
-                        <BtnSubmit disabled={disableSubmit} onClick={onSubmit}>
+                        <Btn disabled={disableSubmit} onClick={onSubmit}>
                             CREATE
-                        </BtnSubmit>
+                        </Btn>
                     </ConnectOr>
                 </div>
             </Card>
             <Card>
                 <div className="card-title"><IconInfo />Help</div>
-                <div className="card-desc">
+                <div className="card-section">
                     <p>This creates an empty xDrop on Sui. You can add eligible claims to it later.</p>
                     <p><b><i>Network</i></b> is the blockchain where users are coming from.</p>
                     <p><b><i>Coin type</i></b> is the kind of Sui coin you want to distribute.</p>
                 </div>
             </Card>
-        </div>
 
     </div>
     </>;

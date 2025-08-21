@@ -14,16 +14,16 @@ export type CustomXDropConfig = {
 export type CustomStep = (xdrop: XDrop, coinMeta: CoinMetadata) => React.ReactNode;
 
 const step2Migration: CustomStep = (xdrop, coinMeta) => <>
-    <div className="card-desc">
+    <div className="card-section">
         <p>Prove that you own {coinMeta.symbol} on {xdrop.network_name} by linking your {xdrop.network_name} address to your Sui wallet.</p>
     </div>
-    <div className="card-desc">
+    <div className="card-section">
         <p>If you hold {coinMeta.symbol} in multiple addresses, you can link them all to the same Sui wallet.</p>
     </div>
 </>;
 
 const step3Migration: CustomStep = (xdrop, coinMeta) => <>
-    <div className="card-desc">
+    <div className="card-section">
         <p>You'll receive the same amount of {coinMeta.symbol} on Sui as you have in your {xdrop.network_name} address.</p>
     </div>
 </>;

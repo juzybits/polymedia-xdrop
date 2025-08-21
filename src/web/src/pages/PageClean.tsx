@@ -2,7 +2,7 @@ import { useCurrentAccount } from "@mysten/dapp-kit";
 import { useRef } from "react";
 import toast from "react-hot-toast";
 
-import { BtnPrevNext, BtnSubmit, useFetch, useFetchAndPaginate, Card, CardMsg, CardSpinner, CardDetail } from "@polymedia/suitcase-react";
+import { BtnPrevNext, Btn, useFetch, useFetchAndPaginate, Card, CardMsg, CardSpinner, CardDetail } from "@polymedia/suitcase-react";
 import { CLEANER_ADDR, MAX_OBJECTS_PER_TX, XDrop } from "@polymedia/xdrop-sdk";
 
 import { RPC_RESULTS_PER_PAGE } from "../app/config";
@@ -19,10 +19,8 @@ export const PageClean = () =>
     return <>
         {header}
         <div id="page-clean" className="page-regular">
-            <div className="page-content">
                 <div className="page-title">Ended xDrops</div>
                 <ListEndedXDrops />
-            </div>
         </div>
     </>;
 };
@@ -129,7 +127,7 @@ const ListEndedXDrops = () =>
 
     return <>
         <Card>
-            <div className="card-desc">
+            <div className="card-section">
                 {!currAcct && <BtnConnect />}
                 <form onSubmit={e => e.preventDefault()}>
                     <div>{privateKey.input}</div>
@@ -141,12 +139,12 @@ const ListEndedXDrops = () =>
             {fetchXDrops.page.map(x =>
                 <CardXDropDetails xdrop={x} key={x.id}
                     button={
-                        <BtnSubmit
+                        <Btn
                             disabled={disableSubmit || x.claims.length === 0}
                             onClick={() => onClean(x)}
                         >
                             {x.claims.length === 0 ? "CLEAN" : `CLEAN (${x.claims.length})`}
-                        </BtnSubmit>
+                        </Btn>
                     }
                     extraDetails={<>
                         <CardDetail label="Ended:" val={x.timestamp.toLocaleString()} />
